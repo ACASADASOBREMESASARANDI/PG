@@ -1,0 +1,614 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Casa da Sobremesa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#120c0a;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left, rgba(255,183,77,0.12), transparent 35%),
+      radial-gradient(circle at bottom right, rgba(255,255,255,0.05), transparent 30%);
+      z-index:-1;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      backdrop-filter:blur(14px);
+      background:rgba(18,12,10,0.75);
+      border-bottom:1px solid rgba(255,255,255,0.05);
+      z-index:1000;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo img{
+      width:58px;
+      height:58px;
+      object-fit:contain;
+      border-radius:50%;
+      background:#fff;
+      padding:4px;
+    }
+
+    .logo h1{
+      font-size:1.2rem;
+      font-weight:600;
+      letter-spacing:1px;
+      color:#f9d7a1;
+    }
+
+    .menu{
+      display:flex;
+      gap:28px;
+    }
+
+    .menu a{
+      color:#fff;
+      text-decoration:none;
+      font-size:0.95rem;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:#f9d7a1;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding-top:100px;
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:60px;
+    }
+
+    .hero-text span{
+      display:inline-block;
+      padding:8px 18px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:999px;
+      margin-bottom:20px;
+      color:#f9d7a1;
+      font-size:0.9rem;
+    }
+
+    .hero-text h2{
+      font-size:4rem;
+      line-height:1.1;
+      margin-bottom:24px;
+    }
+
+    .hero-text p{
+      color:#d7d7d7;
+      line-height:1.8;
+      margin-bottom:35px;
+      font-size:1rem;
+    }
+
+    .buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 30px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,#f5b85f,#ffdfae);
+      color:#1c120e;
+      box-shadow:0 15px 35px rgba(245,184,95,0.25);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,0.12);
+      color:#fff;
+      background:rgba(255,255,255,0.04);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,0.1);
+    }
+
+    .hero-image{
+      position:relative;
+    }
+
+    .hero-image img{
+      width:100%;
+      border-radius:30px;
+      object-fit:cover;
+      box-shadow:0 25px 50px rgba(0,0,0,0.45);
+    }
+
+    .floating-card{
+      position:absolute;
+      bottom:-20px;
+      left:-20px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:20px;
+      border-radius:22px;
+      width:230px;
+    }
+
+    .floating-card h3{
+      color:#f9d7a1;
+      margin-bottom:8px;
+    }
+
+    section{
+      padding:100px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title span{
+      color:#f5b85f;
+      text-transform:uppercase;
+      letter-spacing:2px;
+      font-size:0.85rem;
+    }
+
+    .section-title h2{
+      margin-top:12px;
+      font-size:2.8rem;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:28px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:28px;
+      overflow:hidden;
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    .card img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:24px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      font-size:1.3rem;
+    }
+
+    .card-content p{
+      color:#cfcfcf;
+      line-height:1.7;
+      margin-bottom:18px;
+    }
+
+    .price{
+      color:#f5b85f;
+      font-size:1.3rem;
+      font-weight:700;
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:30px;
+      object-fit:cover;
+    }
+
+    .about-text h2{
+      font-size:3rem;
+      margin-bottom:24px;
+    }
+
+    .about-text p{
+      color:#d4d4d4;
+      line-height:1.9;
+      margin-bottom:20px;
+    }
+
+    .delivery-box{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .delivery-item{
+      background:rgba(255,255,255,0.05);
+      border-radius:20px;
+      padding:22px;
+      text-align:center;
+    }
+
+    .delivery-item strong{
+      display:block;
+      margin-top:10px;
+      color:#f5b85f;
+    }
+
+    footer{
+      padding:60px 0 30px;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .footer-content p{
+      color:#c8c8c8;
+    }
+
+    .socials{
+      display:flex;
+      gap:14px;
+    }
+
+    .socials a{
+      width:48px;
+      height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:14px;
+      background:rgba(255,255,255,0.06);
+      text-decoration:none;
+      color:#fff;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      background:#f5b85f;
+      color:#1b120e;
+    }
+
+    .whatsapp{
+      position:fixed;
+      right:25px;
+      bottom:25px;
+      width:68px;
+      height:68px;
+      border-radius:50%;
+      background:#25D366;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      text-decoration:none;
+      font-size:1.8rem;
+      box-shadow:0 15px 35px rgba(37,211,102,0.4);
+      z-index:999;
+      transition:0.3s;
+    }
+
+    .whatsapp:hover{
+      transform:scale(1.08);
+    }
+
+    @media(max-width:980px){
+
+      .hero-content,
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h2{
+        font-size:3rem;
+      }
+
+      .delivery-box{
+        grid-template-columns:1fr;
+      }
+
+      .menu{
+        display:none;
+      }
+
+    }
+
+    @media(max-width:600px){
+
+      .hero-text h2{
+        font-size:2.4rem;
+      }
+
+      .section-title h2,
+      .about-text h2{
+        font-size:2rem;
+      }
+
+      .floating-card{
+        position:relative;
+        left:0;
+        bottom:0;
+        margin-top:20px;
+        width:100%;
+      }
+
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+
+        <div class="logo">
+          <!-- SALVE SUA LOGO COMO logo.png NA MESMA PASTA -->
+          <img src="logo.png" alt="Logo">
+          <h1>A Casa da Sobremesa</h1>
+        </div>
+
+        <div class="menu">
+          <a href="#cardapio">Cardápio</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#delivery">Delivery</a>
+          <a href="#contato">Contato</a>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero-content">
+
+        <div class="hero-text">
+          <span>🍫 Sobremesas artesanais premium</span>
+
+          <h2>Transformando açúcar em felicidade.</h2>
+
+          <p>
+            Brownies, tortas, copos da felicidade e sobremesas irresistíveis feitas para tornar qualquer momento especial.
+          </p>
+
+          <div class="buttons">
+            <a href="https://wa.me/5544999999999" class="btn btn-primary">Pedir Agora</a>
+            <a href="#cardapio" class="btn btn-secondary">Ver Cardápio</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1200&auto=format&fit=crop" alt="Sobremesa">
+
+          <div class="floating-card">
+            <h3>⭐ Mais Pedido</h3>
+            <p>Brownie premium com morango e brigadeiro cremoso.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="cardapio">
+    <div class="container">
+
+      <div class="section-title">
+        <span>Cardápio</span>
+        <h2>Nossas Delícias</h2>
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=1200&auto=format&fit=crop" alt="Brownie">
+
+          <div class="card-content">
+            <h3>Brownie Premium</h3>
+            <p>Chocolate intenso com cobertura cremosa e morangos frescos.</p>
+            <div class="price">R$ 24,90</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1200&auto=format&fit=crop" alt="Torta">
+
+          <div class="card-content">
+            <h3>Torta Especial</h3>
+            <p>Massa artesanal com recheio cremoso e acabamento premium.</p>
+            <div class="price">R$ 32,90</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=1200&auto=format&fit=crop" alt="Copo da felicidade">
+
+          <div class="card-content">
+            <h3>Copo da Felicidade</h3>
+            <p>Camadas perfeitas de brigadeiro, creme e pedaços crocantes.</p>
+            <div class="price">R$ 18,90</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="container">
+
+      <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200&auto=format&fit=crop" alt="Doces">
+
+        <div class="about-text">
+          <h2>Experiência doce e inesquecível.</h2>
+
+          <p>
+            Cada sobremesa é produzida com ingredientes selecionados, apresentação impecável e aquele toque artesanal que conquista no primeiro pedaço.
+          </p>
+
+          <p>
+            Nosso objetivo é transformar momentos simples em experiências especiais através de sabores marcantes e visual irresistível.
+          </p>
+
+          <div class="buttons">
+            <a href="https://instagram.com/acasa_dasobremesa" class="btn btn-primary">Instagram</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="delivery">
+    <div class="container">
+
+      <div class="section-title">
+        <span>Delivery</span>
+        <h2>Entrega Rápida</h2>
+      </div>
+
+      <div class="delivery-box">
+
+        <div class="delivery-item">
+          🚚
+          <strong>Entrega rápida</strong>
+          <p>Pedidos enviados com agilidade.</p>
+        </div>
+
+        <div class="delivery-item">
+          🕒
+          <strong>Horário</strong>
+          <p>Todos os dias das 13h às 22h.</p>
+        </div>
+
+        <div class="delivery-item">
+          🍰
+          <strong>Feito na hora</strong>
+          <p>Produção artesanal e fresca.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div class="container">
+
+      <div class="footer-content">
+
+        <div>
+          <h3>A Casa da Sobremesa</h3>
+          <p>Doces que transformam momentos em memórias.</p>
+        </div>
+
+        <div class="socials">
+          <a href="https://instagram.com/acasa_dasobremesa">IG</a>
+          <a href="https://wa.me/5544999999999">WA</a>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/5544999999999">
+    ✆
+  </a>
+
+</body>
+</html>
+```
